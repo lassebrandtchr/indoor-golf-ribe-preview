@@ -84,6 +84,12 @@
     // Når "Bliv medlem" glider op mod toppen, toner HUD'en ud, så formularen kan læses;
     // scroller man op igen, kommer den tilbage og flyver baglæns.
     var past = close.getBoundingClientRect().top < window.innerHeight * 0.2;
+    // Samme hensyn, når greenfee-bookingen er foldet ud og står på skærmen.
+    var gCard = document.querySelector('.tier--wide.is-open');
+    if (gCard && !past) {
+      var gr = gCard.getBoundingClientRect();
+      past = gr.top < window.innerHeight && gr.bottom > 0;
+    }
     hud.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.35 && !past);
     hud.classList.toggle('is-landed', landed);
 
@@ -234,7 +240,7 @@
   (function () {
     var mq = window.matchMedia('(max-width: 860px)');
     function swap() {
-      var dirty = ['contactForm', 'sponsorForm'].some(function (id) {
+      var dirty = ['contactForm', 'sponsorForm', 'greenfeeForm'].some(function (id) {
         var f = document.getElementById(id);
         return f && Array.prototype.some.call(f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select'), function (i) { return i.value; });
       });
@@ -750,6 +756,122 @@
     });
 
     applyTier();   // fx hvis browseren har husket et valg ved genindlæsning
+  })();
+
+  /* ---------------------------------------------------------------------
+     Greenfee-booking i Greenfee-kortet. Foldet sammen som standard; kroppen er
+     inert, når den er lukket. Sendes til sin egen formular i Web3Forms.
+     ------------------------------------------------------------------- */
+  (function greenfeeForm() {
+    var gf = document.getElementById('greenfeeForm');
+    if (!gf) return;
+    var card = document.getElementById('greenfee');
+    var body = document.getElementById('gfBody');
+    var toggle = card.querySelector('.gf__toggle');
+    var gStatus = document.getElementById('gFormStatus');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var date = gf.elements.dato, time = gf.elements.tid;
+
+    Array.prototype.forEach.call(gf.querySelectorAll('.field, .form__foot'), function (el, i) { el.style.setProperty('--i', i); });
+    // Døgnåbent: alle hele og halve timer. En liste i stedet for type="time", så det altid vises som 24 timer.
+    for (var m = 0; m < 1440; m += 30) {
+      var t = ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2);
+      time.add(new Option('Kl. ' + t.replace(':', '.'), t));
+    }
+    // Lokal dato (toISOString er UTC og giver i går lige efter midnat).
+    function today() {
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+    date.min = today();
+
+    // Når højden er på plads: mål akterne nedenunder igen (kontakt pinner ellers ud fra den gamle højde).
+    // Åbnede panelet ned under skærmkanten, glider siden så langt, at hele formularen kan ses.
+    function settle() {
+      faqRelayout();
+      if (!card.classList.contains('is-open')) return;
+      var r = card.getBoundingClientRect();
+      var by = Math.min(r.bottom - window.innerHeight + 24, r.top - 96);
+      if (by > 0) window.scrollBy({ top: by, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    function setOpen(open, viaKeyboard) {
+      date.min = today();
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      card.classList.toggle('is-open', open);
+      body.inert = !open;
+      window.dispatchEvent(new Event('scroll'));   // HUD'en viger for den åbne formular
+      if (open && viaKeyboard) gf.elements.medlem.focus({ preventScroll: true });
+      if (reduce.matches) settle();
+    }
+    body.addEventListener('transitionend', function (e) {
+      if (e.target === body && e.propertyName === 'grid-template-rows') settle();
+    });
+    toggle.addEventListener('click', function (e) { setOpen(toggle.getAttribute('aria-expanded') !== 'true', e.detail === 0); });
+
+    var G_RULES = [
+      ['medlem', 'ge-medlem', function (v) { return v ? '' : 'Skriv medlemmets navn.'; }],
+      ['gaest', 'ge-gaest', function (v) { return v ? '' : 'Skriv greenfeespillerens navn.'; }],
+      ['gaest_telefon', 'ge-tlf', function (v) {
+        if (!v) return 'Skriv greenfeespillerens telefonnummer.';
+        var n = v.replace(/\D/g, '').length;
+        return /^\+?[\d\s().-]+$/.test(v) && n >= 8 && n <= 15 ? '' : 'Tjek telefonnummeret.';
+      }],
+      ['dato', 'ge-dato', function (v) {
+        if (!v) return 'Vælg en dato.';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return 'Tjek datoen.';
+        return v < today() ? 'Datoen er allerede gået.' : '';
+      }],
+      ['tid', 'ge-tid', function (v) { return v ? '' : 'Vælg et tidspunkt.'; }]
+    ];
+    G_RULES.forEach(function (r) {
+      var input = gf.elements[r[0]];
+      function recheck() {
+        if (input.getAttribute('aria-invalid') === 'true') setErr(input, r[1], r[2](input.value.trim()));
+      }
+      input.addEventListener('input', recheck);
+      input.addEventListener('change', recheck);
+    });
+
+    gf.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      gStatus.className = 'form__status';
+      gStatus.textContent = '';
+      var ok = true;
+      G_RULES.forEach(function (r) {
+        var input = gf.elements[r[0]];
+        ok = setErr(input, r[1], r[2](input.value.trim())) && ok;
+      });
+      if (!ok) { gf.querySelector('[aria-invalid="true"]').focus(); faqRelayout(); return; }
+      if (gf.elements.botcheck.checked) return;
+
+      var val = function (k) { return gf.elements[k].value.trim(); };
+      var data = new FormData();
+      data.append('access_key', gf.elements.access_key.value);
+      data.append('subject', 'Greenfee-booking · ' + val('medlem'));
+      data.append('from_name', 'Indoor Golf Ribe');
+      data.append('Medlemmets navn', val('medlem'));
+      data.append('Greenfeespillerens navn', val('gaest'));
+      data.append('Greenfeespillerens telefonnummer', val('gaest_telefon'));
+      data.append('Dato', dkDate(val('dato')));
+      data.append('Starttidspunkt', 'Kl. ' + val('tid').replace(':', '.'));
+
+      var btn = gf.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      gStatus.textContent = 'Sender...';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (json) {
+          if (!json.success) throw new Error(json.message || 'fejl');
+          gf.reset();
+          gStatus.className = 'form__status is-ok';
+          gStatus.textContent = 'Tak! Vi har modtaget jeres greenfee-booking.';
+        })
+        .catch(function () {
+          gStatus.className = 'form__status is-err';
+          gStatus.innerHTML = 'Bookingen kunne ikke sendes. Skriv i stedet til <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
+        })
+        .then(function () { btn.disabled = false; faqRelayout(); });
+    });
   })();
 
   /* ---------------------------------------------------------------------
