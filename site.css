@@ -499,7 +499,7 @@ body { line-height: 1.64; letter-spacing: 0.005em; }
 .tier__price small { font: 600 var(--sc-t-base)/1 var(--sc-font-text); color: var(--sc-ink-soft); letter-spacing: 0; margin-left: 0.3em; }
 .tier__price--acc { color: var(--sc-accent); margin: 0; white-space: nowrap; }
 .tier__note { margin: 0.6rem 0 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); max-width: 34ch; }
-.tier--wide { grid-column: 1 / -1; padding: 0; }
+.tier--wide { grid-column: 1 / -1; padding: 0; scroll-margin-top: 6rem; }
 .gf__top {
   position: relative; z-index: 0; overflow: hidden; border-radius: inherit;
   display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap;
