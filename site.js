@@ -643,10 +643,12 @@
       sf.classList.toggle('is-open', open);
       body.inert = !open;
       if (open && viaKeyboard) radios[0].focus({ preventScroll: true });
-      if (reduce.matches) sf.classList.remove('is-anim');
+      if (reduce.matches) { sf.classList.remove('is-anim'); faqRelayout(); }
     }
     body.addEventListener('transitionend', function (e) {
-      if (e.target === body && e.propertyName === 'grid-template-rows') sf.classList.remove('is-anim');
+      if (e.target !== body || e.propertyName !== 'grid-template-rows') return;
+      sf.classList.remove('is-anim');
+      faqRelayout();   // højden er på plads: mål kontakt-akten igen
     });
     // Lyset under musen: position i forhold til panelet.
     toggle.addEventListener('pointermove', function (e) {
@@ -672,6 +674,7 @@
       r.addEventListener('change', function () {
         applyTier();
         if (tiles.getAttribute('aria-invalid') === 'true') setErr(tiles, 'se-pakke', '');
+        faqRelayout();   // medlemsfelterne ændrer højden
       });
     });
 
@@ -722,6 +725,7 @@
         var first = sf.querySelector('[aria-invalid="true"]');
         if (first === tiles) first = radios[0];
         if (first) first.focus();
+        faqRelayout();
         return;
       }
       if (sf.elements.botcheck.checked) return;
@@ -752,7 +756,7 @@
           sStatus.className = 'form__status is-err';
           sStatus.innerHTML = 'Tilmeldingen kunne ikke sendes. Skriv i stedet til <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
         })
-        .then(function () { btn.disabled = false; });
+        .then(function () { btn.disabled = false; faqRelayout(); });
     });
 
     applyTier();   // fx hvis browseren har husket et valg ved genindlæsning
