@@ -777,9 +777,9 @@
     var date = gf.elements.dato, time = gf.elements.tid;
 
     Array.prototype.forEach.call(gf.querySelectorAll('.field, .form__foot'), function (el, i) { el.style.setProperty('--i', i); });
-    // Døgnåbent: alle hele og halve timer. En liste i stedet for type="time", så det altid vises som 24 timer.
-    for (var m = 0; m < 1440; m += 30) {
-      var t = ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2);
+    // Døgnåbent: alle hele timer. En liste i stedet for type="time", så det altid vises som 24 timer.
+    for (var h = 0; h < 24; h++) {
+      var t = ('0' + h).slice(-2) + ':00';
       time.add(new Option('Kl. ' + t.replace(':', '.'), t));
     }
     // Lokal dato (toISOString er UTC og giver i går lige efter midnat).
