@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=20261119a">
 <link rel="stylesheet" href="scrollcraft.css?v=20261109a">
-<link rel="stylesheet" href="site.css?v=20261201b">
+<link rel="stylesheet" href="site.css?v=20261201c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,6 +114,9 @@
   <a class="tourbtn" href="turnering.html">
     <span class="tourbtn__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 13v3.5M8.5 20h7M9.5 20l.8-3.5h3.4l.8 3.5"/></svg></span><span class="tourbtn__label">Opsæt en turnering</span>
   </a>
+  <button class="tourbtn tourbtn--gf" type="button" aria-haspopup="dialog" data-gf-open>
+    <span class="tourbtn__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20V4l9 3.4L9 11"/><path d="M5 18.4c-1.2.4-2 .9-2 1.4 0 1.1 3.6 1.9 8 1.9s8-.8 8-1.9-2.7-1.6-6.4-1.8"/></svg></span><span class="tourbtn__label">Book greenfee</span>
+  </button>
   <a class="btn btn--small btn--member" href="#kontakt"><span class="member__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.6"/><circle class="dimple" cx="6.4" cy="10.6" r="0.75"/><circle class="dimple" cx="8.8" cy="11.2" r="0.75"/><circle class="dimple" cx="7.1" cy="13.4" r="0.75"/><path d="M12.1 12H21.5M19 12v3M16.2 12v2.2"/></svg></span>Bliv medlem</a>
   <button class="bar__menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Åbn menu">
     <span aria-hidden="true"></span><span aria-hidden="true"></span>
@@ -155,6 +158,7 @@
     <a href="#events"><span class="mnav__no">06</span>Events</a>
     <a href="#faq"><span class="mnav__no">07</span>Spørgsmål</a>
     <a href="turnering.html"><span class="mnav__no">08</span>Opsæt turnering</a>
+    <a href="#greenfee" data-gf-open><span class="mnav__no">09</span>Book greenfee</a>
   </nav>
   <div class="mnav__foot">
     <a class="btn" href="#kontakt">Bliv medlem</a>
@@ -219,7 +223,10 @@
       <div class="hero__copy sc-copy sc-copy--lead" data-sc-cue="0 0.72 0">
         <h1 class="sc-display sc-display--xl"><span class="hero__kicker">Indendørs golf i Ribe</span> Golf hele <span class="acc">året.</span></h1>
         <p class="hero__sub">Fire Trackman iO-golfsimulatorer og en lounge til hele holdet. Lige uden for Ribe.</p>
-        <a class="btn" href="#kontakt">Bliv medlem</a>
+        <div class="hero__cta">
+          <a class="btn" href="#kontakt">Bliv medlem</a>
+          <button class="btn btn--glass" type="button" aria-haspopup="dialog" data-gf-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20V4l9 3.4L9 11"/><path d="M5 18.4c-1.2.4-2 .9-2 1.4 0 1.1 3.6 1.9 8 1.9s8-.8 8-1.9-2.7-1.6-6.4-1.8"/></svg>Book greenfee</button>
+        </div>
       </div>
     </div>
   </section>
@@ -452,52 +459,10 @@
         <article class="tier"><h3 class="tier__name">Under 18 år</h3><p class="tier__price">750<small>kr.</small></p><svg class="tier__fig" viewBox="0 0 100 240" aria-hidden="true" focusable="false"><path class="f" d="M38 128q12-6 24 0l1 50H37z"/><path d="M45 180l-2 44M55 180l2 44" stroke-width="11"/><path d="M37 228h10M53 228h11" stroke-width="7"/><circle class="f" cx="50" cy="111" r="14"/><path class="f" d="M35 108a15 13 0 0 1 30 0z"/><path d="M61 106h12" stroke-width="4"/><g class="fig-wave"><path class="c" d="M40 132l-11-15-5-17" stroke-width="13"/><path d="M40 132l-11-15-5-17" stroke-width="8"/><circle class="f" cx="23" cy="96" r="5.5"/></g><path d="M65 160l6 66" stroke-width="3"/><path d="M67 228h11" stroke-width="5"/><path class="c" d="M60 132l2 18 3 12" stroke-width="13"/><path d="M60 132l2 18 3 12" stroke-width="8"/><circle class="f" cx="88" cy="227" r="4"/></svg></article>
         <article class="tier"><h3 class="tier__name">18–25 år</h3><p class="tier__price">2.000<small>kr.</small></p><p class="tier__note">Gælder også studerende over 25 år</p><svg class="tier__fig" viewBox="0 0 100 240" aria-hidden="true" focusable="false"><path d="M68 70L26 22" stroke-width="3"/><path d="M21 24l9-10" stroke-width="7"/><path class="f" d="M34 76q16-8 32 0l-3 64H37z"/><path d="M44 140l-3 84M56 140l4 84" stroke-width="13"/><path d="M35 228h10M57 228h12" stroke-width="7"/><circle class="f" cx="50" cy="56" r="13"/><path class="f" d="M36 53a14 12 0 0 1 28 0z"/><path d="M39 50H26" stroke-width="4"/><path class="c" d="M37 80l-5 28 3 22" stroke-width="14"/><path d="M37 80l-5 28 3 22" stroke-width="9"/><path class="c" d="M63 80l13 18-7-28" stroke-width="14"/><path d="M63 80l13 18-7-28" stroke-width="9"/></svg></article>
         <article class="tier"><h3 class="tier__name">Over 25 år</h3><p class="tier__price">2.750<small>kr.</small></p><svg class="tier__fig" viewBox="0 0 100 240" aria-hidden="true" focusable="false"><path class="f" d="M30 52q20-10 40 0l-4 70H34z"/><path d="M43 124l-2 98M57 124l4 98" stroke-width="15"/><path d="M33 227h13M57 227h14" stroke-width="8"/><circle class="f" cx="50" cy="27" r="14"/><path class="f" d="M35 24a15 13 0 0 1 30 0z"/><path d="M61 22h14" stroke-width="4"/><path class="c" d="M33 56l-9 28 14 18" stroke-width="15"/><path d="M33 56l-9 28 14 18" stroke-width="10"/><path d="M73 114l12 112" stroke-width="3.5"/><path d="M82 228h12" stroke-width="7"/><path class="c" d="M67 56l5 34 1 24" stroke-width="15"/><path d="M67 56l5 34 1 24" stroke-width="10"/></svg></article>
-        <!-- GREENFEE: kortets top (tekst, pris, knap) og under den bookingformularen, foldet sammen bag
-             "Book greenfee" (site.js). Egen formular i Web3Forms ("Greenfee"). -->
-        <article class="tier tier--wide" id="greenfee">
-          <div class="gf__top">
-            <div class="gf__text"><h3 class="tier__name">Greenfee</h3><p class="tier__note">Tag en ven med. Greenfee spilles altid sammen med et medlem.</p></div>
-            <p class="tier__price tier__price--acc">200<small>kr. pr. time</small></p>
-            <button class="btn gf__toggle" type="button" aria-expanded="false" aria-controls="gfBody"><span>Book greenfee</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
-            <span class="tier__hole" aria-hidden="true"></span><span class="tier__ball" aria-hidden="true"></span>
-          </div>
-          <div class="gf__body" id="gfBody" inert>
-            <div class="gf__clip">
-              <form class="gf__form" id="greenfeeForm" aria-label="Book greenfee" novalidate>
-                <input type="hidden" name="access_key" value="ff5f0870-8274-49bf-b522-4010eff53b05">
-                <input type="checkbox" name="botcheck" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <div class="field">
-                  <label for="g-medlem">Medlemmets navn</label>
-                  <input id="g-medlem" name="medlem" autocomplete="name" required>
-                  <p class="field__err" id="ge-medlem"></p>
-                </div>
-                <div class="field field--half">
-                  <label for="g-gaest">Greenfeespillerens navn</label>
-                  <input id="g-gaest" name="gaest" autocomplete="off" required>
-                  <p class="field__err" id="ge-gaest"></p>
-                </div>
-                <div class="field field--half">
-                  <label for="g-tlf">Greenfeespillerens telefonnummer</label>
-                  <input id="g-tlf" name="gaest_telefon" type="tel" autocomplete="off" inputmode="tel" required>
-                  <p class="field__err" id="ge-tlf"></p>
-                </div>
-                <div class="field field--half">
-                  <label for="g-dato">Dato</label>
-                  <input id="g-dato" name="dato" type="date" required>
-                  <p class="field__err" id="ge-dato"></p>
-                </div>
-                <div class="field field--half">
-                  <label for="g-tid">Starttidspunkt</label>
-                  <select id="g-tid" name="tid" required><option value="">Vælg tidspunkt</option></select>
-                  <p class="field__err" id="ge-tid"></p>
-                </div>
-                <div class="form__foot">
-                  <button class="btn" type="submit">Send booking</button>
-                  <p class="form__status" id="gFormStatus" role="status" aria-live="polite"></p>
-                </div>
-              </form>
-            </div>
-          </div>
+        <article class="tier tier--wide">
+          <div><h3 class="tier__name">Greenfee</h3><p class="tier__note">Tag en ven med. Greenfee spilles altid sammen med et medlem.</p></div>
+          <p class="tier__price tier__price--acc">200<small>kr. pr. time</small></p>
+          <span class="tier__hole" aria-hidden="true"></span><span class="tier__ball" aria-hidden="true"></span>
         </article>
       </div>
       <a class="btn prices__cta" href="#kontakt">Bliv medlem</a>
@@ -799,6 +764,54 @@
   </div>
 </div>
 
+<!-- GREENFEE-BOOKING: åbnes fra toppen (bjælken, forsiden, mobilmenuen) med [data-gf-open] og fra linket /#greenfee.
+     Vokser ud af den knap, man trykkede på; på telefon er den et ark fra bunden (site.js). Egen formular i Web3Forms ("Greenfee"). -->
+<dialog id="greenfee" class="gfd" aria-labelledby="gfdTitle" tabindex="-1">
+  <div class="gfd__inner">
+    <div class="gfd__head">
+      <div>
+        <h2 id="gfdTitle" class="sc-display sc-display--md">Book <span class="acc">greenfee</span></h2>
+        <p class="gfd__lede">200 kr. pr. time. Greenfee spilles altid sammen med et medlem.</p>
+      </div>
+      <button class="callpanel__close gfd__close" type="button" aria-label="Luk greenfee-booking"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    </div>
+    <div class="gfd__green" aria-hidden="true"><span class="gfd__hole"></span><span class="gfd__ball"></span></div>
+    <form class="gf__form" id="greenfeeForm" novalidate>
+      <input type="hidden" name="access_key" value="ff5f0870-8274-49bf-b522-4010eff53b05">
+      <input type="checkbox" name="botcheck" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="g-medlem">Medlemmets navn</label>
+        <input id="g-medlem" name="medlem" autocomplete="name" required>
+        <p class="field__err" id="ge-medlem"></p>
+      </div>
+      <div class="field field--half">
+        <label for="g-gaest">Greenfeespillerens navn</label>
+        <input id="g-gaest" name="gaest" autocomplete="off" required>
+        <p class="field__err" id="ge-gaest"></p>
+      </div>
+      <div class="field field--half">
+        <label for="g-tlf">Greenfeespillerens telefonnummer</label>
+        <input id="g-tlf" name="gaest_telefon" type="tel" autocomplete="off" inputmode="tel" required>
+        <p class="field__err" id="ge-tlf"></p>
+      </div>
+      <div class="field field--half gf__when">
+        <label for="g-dato">Dato</label>
+        <input id="g-dato" name="dato" type="date" required>
+        <p class="field__err" id="ge-dato"></p>
+      </div>
+      <div class="field field--half gf__when">
+        <label for="g-tid">Starttidspunkt</label>
+        <select id="g-tid" name="tid" required><option value="">Vælg tidspunkt</option></select>
+        <p class="field__err" id="ge-tid"></p>
+      </div>
+      <div class="form__foot">
+        <button class="btn" type="submit">Send booking</button>
+        <p class="form__status" id="gFormStatus" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
 <aside class="consent" id="consent" role="dialog" aria-labelledby="consentTitle" aria-describedby="consentText" hidden>
   <p class="consent__title" id="consentTitle">Må vi tælle besøg?</p>
   <p class="consent__text" id="consentText">Vi bruger Google Analytics til anonym statistik over, hvor mange der besøger siden, og hvordan den bruges. Det sætter cookies, så vi spørger først. Ingen annoncer, intet videresalg.</p>
@@ -809,7 +822,7 @@
 </aside>
 
 <script src="scrollcraft.js?v=20261109a"></script>
-<script src="site.js?v=20261201c"></script>
+<script src="site.js?v=20261201d"></script>
 <script src="consent.js?v=20261109a"></script>
 </body>
 </html>

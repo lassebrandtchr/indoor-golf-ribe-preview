@@ -499,13 +499,7 @@ body { line-height: 1.64; letter-spacing: 0.005em; }
 .tier__price small { font: 600 var(--sc-t-base)/1 var(--sc-font-text); color: var(--sc-ink-soft); letter-spacing: 0; margin-left: 0.3em; }
 .tier__price--acc { color: var(--sc-accent); margin: 0; white-space: nowrap; }
 .tier__note { margin: 0.6rem 0 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); max-width: 34ch; }
-.tier--wide { grid-column: 1 / -1; padding: 0; scroll-margin-top: 6rem; }
-.gf__top {
-  position: relative; z-index: 0; overflow: hidden; border-radius: inherit;
-  display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap;
-  padding: clamp(1.4rem, 2.6vw, 2.1rem);
-}
-.gf__text { flex: 1 1 22rem; min-width: 0; }
+.tier--wide { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
 .tier--wide .tier__note { max-width: none; font-size: var(--sc-t-base); }
 
 .sponsor { margin-top: clamp(4.5rem, 9vw, 8rem); }
@@ -1521,7 +1515,7 @@ sup { font-size: 0.7em; line-height: 0; }
 
 /* Greenfee: hul, bold og et lysstreg-sweep. */
 .tier--wide { overflow: hidden; --putt-end: calc(100% - clamp(1.4rem, 2.6vw, 2.1rem) - 1.15rem); }
-.gf__top::before {
+.tier--wide::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
   background: linear-gradient(100deg, transparent 30%, rgba(138, 217, 55, 0.16) 48%, rgba(255, 255, 255, 0.10) 50%, transparent 66%);
   transform: translateX(-100%);
@@ -1558,12 +1552,12 @@ sup { font-size: 0.7em; line-height: 0; }
   .tier:not(.tier--wide):hover .tier__price { color: rgb(var(--tc)); transform: scale(1.06); text-shadow: 0 0 28px rgba(var(--tc), 0.35); }
 
   .tier--wide:hover { box-shadow: inset 0 0 0 1.5px var(--sc-accent), 0 0 40px rgba(138, 217, 55, 0.18), var(--lift); }
-  .gf__top:hover::before { animation: tier-sweep 1.1s var(--sc-ease-out) both; }
-  .gf__top:hover .tier__hole { opacity: 1; }
-  .gf__top:hover .tier__hole::after { height: 1rem; }
-  .gf__top:hover .tier__hole::before { transform: scaleX(1); animation: tier-flag 1.2s ease-in-out 700ms infinite alternate; }
-  .gf__top:hover .tier__ball { animation: tier-putt 1.5s cubic-bezier(.22, .7, .3, 1) 120ms both; }
-  .gf__top:hover .tier__price--acc { transform: scale(1.08) rotate(-2deg); text-shadow: 0 0 30px rgba(138, 217, 55, 0.55); }
+  .tier--wide:hover::before { animation: tier-sweep 1.1s var(--sc-ease-out) both; }
+  .tier--wide:hover .tier__hole { opacity: 1; }
+  .tier--wide:hover .tier__hole::after { height: 1rem; }
+  .tier--wide:hover .tier__hole::before { transform: scaleX(1); animation: tier-flag 1.2s ease-in-out 700ms infinite alternate; }
+  .tier--wide:hover .tier__ball { animation: tier-putt 1.5s cubic-bezier(.22, .7, .3, 1) 120ms both; }
+  .tier--wide:hover .tier__price--acc { transform: scale(1.08) rotate(-2deg); text-shadow: 0 0 30px rgba(138, 217, 55, 0.55); }
 }
 @keyframes tier-flag { from { transform: scaleX(1) skewY(0); } to { transform: scaleX(0.82) skewY(-8deg); } }
 @keyframes tier-sweep { to { transform: translateX(100%); } }
@@ -1576,46 +1570,7 @@ sup { font-size: 0.7em; line-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tier, .tier__price { transition: none !important; }
-  .gf__top:hover::before, .gf__top:hover .tier__ball { animation: none; }
-}
-
-/* ------------------------------------------------ greenfee-booking --
-   Formularen ligger i samme kort som Greenfee-prisen og folder ud under den via
-   grid-template-rows 0fr → 1fr (kan vendes midt i). Felterne stiger op ét for ét (--i),
-   og knappen falder til ro som stregknap, så "Send booking" er den eneste fyldte knap.
-   Boldens og lysets hover bor på .gf__top, så de aldrig løber hen over felterne. */
-.gf__toggle { gap: 0.55rem; padding-right: 1.1rem; transition: transform 140ms var(--sc-ease-out), background-color 260ms var(--sc-ease-out), color 260ms var(--sc-ease-out), box-shadow 260ms var(--sc-ease-out); }
-.gf__toggle svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 480ms var(--sc-ease-out); }
-.gf__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.gf__toggle[aria-expanded="true"] { background: transparent; color: var(--sc-ink); box-shadow: inset 0 0 0 1px rgba(138, 217, 55, 0.55); }
-.gf__toggle:focus-visible { outline: 3px solid var(--sc-ink); outline-offset: 3px; }
-.gf__form .btn:focus-visible { outline: 3px solid var(--sc-ink); outline-offset: 3px; }
-.gf__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--sc-ease-out); }
-.tier--wide.is-open .gf__body { grid-template-rows: 1fr; transition-duration: 560ms; }
-.gf__clip { min-height: 0; overflow: hidden; }
-.gf__form {
-  position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem;
-  padding: clamp(1.4rem, 2.6vw, 2.1rem);
-}
-.gf__form::before {   /* skillelinje, der tegnes ud fra venstre */
-  content: ""; position: absolute; top: 0; left: clamp(1.4rem, 2.6vw, 2.1rem); right: clamp(1.4rem, 2.6vw, 2.1rem); height: 1px;
-  background: rgba(138, 217, 55, 0.4); transform: scaleX(0); transform-origin: 0 50%; transition: transform 300ms var(--sc-ease-out);
-}
-.tier--wide.is-open .gf__form::before { transform: none; transition: transform 700ms var(--sc-ease-out) 60ms; }
-.gf__form > .field, .gf__form > .form__foot { opacity: 0; transform: translateY(14px); transition: opacity 160ms linear, transform 260ms var(--sc-ease-out); }
-.tier--wide.is-open .gf__form > .field, .tier--wide.is-open .gf__form > .form__foot {
-  opacity: 1; transform: none;
-  transition: opacity 420ms var(--sc-ease-out) calc(110ms + var(--i, 0) * 55ms), transform 520ms var(--sc-ease-out) calc(110ms + var(--i, 0) * 55ms);
-}
-.gf__form .field input, .gf__form .field select { background: rgba(3, 11, 6, 0.45); height: 3rem; }
-@media (max-width: 860px) {
-  .gf__text { flex-basis: 100%; }
-  .gf__toggle { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gf__body, .tier--wide.is-open .gf__body, .gf__form::before, .tier--wide.is-open .gf__form::before, .gf__toggle, .gf__toggle svg,
-  .gf__form > .field, .gf__form > .form__foot, .tier--wide.is-open .gf__form > .field, .tier--wide.is-open .gf__form > .form__foot { transition: none; }
-  .gf__form > .field, .gf__form > .form__foot { transform: none; }
+  .tier--wide:hover::before, .tier--wide:hover .tier__ball { animation: none; }
 }
 
 /* ---------------------------------------- priskort: figurer der popper op --
@@ -1832,4 +1787,114 @@ html.is-portal { overflow: hidden; }
   .portal.is-open { opacity: 1; }
   .portal__pano, .portal.is-open .portal__pano { transition: none; transform: scale(1.05); }
   .portal__spin { animation-duration: 2.4s; }
+}
+
+/* ------------------------------------------------ greenfee-booking --
+   Knapper i toppen (forsiden, bjælken, mobilmenuen) åbner <dialog id="greenfee">.
+   Computer: panelet vokser ud af knappen (--dx/--dy = knappens midte set fra skærmens, site.js).
+   Telefon: et ark, der glider op fra bunden. Kun transform + opacity. Felterne stiger op ét for
+   ét (--i), linjen tegnes ud til hullet, og bolden går i hul, når bookingen er sendt. */
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; width: max-content; max-width: calc(100vw - 2 * var(--sc-gutter)); }
+.btn--glass {
+  gap: 0.55rem; background: rgba(3, 11, 6, 0.55); color: var(--sc-ink);
+  box-shadow: inset 0 0 0 1.5px rgba(138, 217, 55, 0.7), 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms var(--sc-ease-out), background-color 220ms var(--sc-ease-out), box-shadow 220ms var(--sc-ease-out);
+}
+.btn--glass svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--sc-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn--glass path:first-child, .tourbtn--gf path:first-child { transform-origin: 9px 20px; transition: transform 300ms var(--sc-ease-out); }
+.btn--glass:focus-visible { outline: 3px solid var(--sc-ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--glass:hover { background: rgba(22, 61, 36, 0.92); box-shadow: inset 0 0 0 1.5px var(--sc-accent), 0 6px 18px rgba(0, 0, 0, 0.35); }
+  .btn--glass:hover path:first-child, .tourbtn--gf:hover path:first-child { transform: rotate(-7deg); }
+}
+.tourbtn--gf { cursor: pointer; }
+/* Bjælken har nu fire knapper: 360° bliver kun ikon under 1560 px, turnering og greenfee under 1280. */
+@media (max-width: 1560px) {
+  .bar .tourbtn--360 { padding-right: 0.35rem; }
+  .bar .tourbtn--360 .tourbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 1320px) {
+  .bar .tourbtn:not(.tourbtn--gf) { padding-right: 0.35rem; }
+  .bar .tourbtn:not(.tourbtn--gf) .tourbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Telefon og lille tablet: greenfee står på forsiden og i menuen, ikke i bjælken. */
+@media (max-width: 860px) {
+  .bar .tourbtn--gf { display: none; }
+  .mnav.is-open .mnav__nav a:nth-child(8) { transition-delay: 280ms; }
+  .mnav.is-open .mnav__nav a:nth-child(9) { transition-delay: 320ms; }
+  .mnav { overflow-y: auto; overscroll-behavior: contain; }   /* telefon på langs: menuen er højere end skærmen */
+  @media (max-height: 760px) { .mnav { padding-top: 5.25rem; } .mnav__nav a { font-size: clamp(1.6rem, 7.6vw, 2.2rem); padding: 0.28rem 0; } }
+}
+@media (max-width: 440px) {
+  .hero__cta { flex-wrap: nowrap; width: auto; gap: 0.6rem; }
+  .hero__cta .btn { padding: 0 1rem; }
+}
+@media (max-width: 340px) { .hero__cta { flex-wrap: wrap; } }
+
+html.is-gfd { overflow: hidden; scrollbar-gutter: stable; }
+.gfd {
+  --dx: 0px; --dy: 0px;
+  width: min(36rem, calc(100vw - 2 * var(--sc-gutter))); max-width: none; max-height: calc(100dvh - 3rem);
+  margin: auto; padding: 0; border: 0; overflow: hidden; color: var(--sc-ink);
+  border-radius: var(--r-lg); background: linear-gradient(160deg, #1d4a2c, #12331e);
+  box-shadow: inset 0 0 0 1px rgba(138, 217, 55, 0.55), 0 40px 100px -20px rgba(0, 0, 0, 0.85);
+  opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.18);
+  transition: opacity 200ms linear 60ms, transform 300ms cubic-bezier(0.5, 0, 0.75, 0);
+}
+.gfd:focus { outline: none; }
+.gfd.is-open { opacity: 1; transform: none; transition: opacity 180ms linear, transform 620ms cubic-bezier(0.23, 1, 0.32, 1); }
+.gfd::backdrop { background: rgba(3, 11, 6, 0.78); opacity: 0; transition: opacity 280ms linear; }
+.gfd.is-open::backdrop { opacity: 1; transition-duration: 420ms; }
+.gfd__inner { max-height: inherit; overflow-y: auto; overscroll-behavior: contain; padding: clamp(1.3rem, 3vw, 2.1rem); }
+.gfd__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.gfd__head h2 { margin: 0; }
+.gfd__lede { margin: 0.55rem 0 0; color: #c6d3c8; font-size: 0.98rem; }
+.gfd__close { background: rgba(3, 11, 6, 0.4); }
+.gfd__close:focus-visible { outline: 3px solid var(--sc-accent); outline-offset: 2px; }
+.gfd__green { position: relative; height: 1.9rem; margin-bottom: 1.4rem; }
+.gfd__green::after {   /* linjen */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(138, 217, 55, 0.45);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 250ms var(--sc-ease-out);
+}
+.gfd.is-open .gfd__green::after { transform: none; transition: transform 800ms var(--sc-ease-out) 220ms; }
+.gfd__hole { position: absolute; right: 0.4rem; bottom: -0.22rem; z-index: 1; width: 1.5rem; height: 0.45rem; border-radius: 50%; background: #04100a; box-shadow: 0 0 0 1px rgba(138, 217, 55, 0.3); }
+.gfd__hole::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 2px; height: 1.45rem; background: var(--sc-ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 200ms var(--sc-ease-out); }
+.gfd__hole::before { content: ""; position: absolute; left: calc(50% + 2px); bottom: calc(50% + 0.9rem); width: 0.75rem; height: 0.55rem; background: var(--sc-accent); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: scaleX(0); transform-origin: 0 50%; transition: transform 200ms var(--sc-ease-out); }
+.gfd.is-open .gfd__hole::after { transform: none; transition: transform 380ms var(--sc-ease-out) 640ms; }
+.gfd.is-open .gfd__hole::before { transform: none; transition: transform 340ms var(--sc-ease-out) 900ms; }
+.gfd__ball { position: absolute; left: 0; right: 1.8rem; bottom: 1px; z-index: 1; height: 0.8rem; opacity: 0; transition: opacity 200ms linear; }
+.gfd__ball::before { content: ""; display: block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #dfe6dc 60%, #9fae9f); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+.gfd.is-open .gfd__ball { opacity: 1; transition-delay: 480ms; }
+.gfd.is-holed .gfd__ball { animation: gfd-roll 1.25s cubic-bezier(.22, .7, .3, 1) both; }
+.gfd.is-holed .gfd__ball::before { animation: gfd-drop 320ms ease-in 1.08s both; }
+@keyframes gfd-roll { to { transform: translateX(100%); } }
+@keyframes gfd-drop { to { transform: translateY(0.35rem) scale(0.35); opacity: 0; } }
+.gf__form { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.gf__form .field input, .gf__form .field select { background: rgba(3, 11, 6, 0.45); border-color: rgba(138, 217, 55, 0.22); height: 3rem; }
+.gf__form .field [aria-invalid="true"] { border-color: #ff6b6a; }
+.gf__form .field__err, .gf__form .form__status.is-err { color: #ff9c9b; }
+.gf__form .form__status a { color: inherit; }
+.gf__form .btn:focus-visible { outline: 3px solid var(--sc-ink); outline-offset: 3px; }
+.gfd__head, .gf__form > .field, .gf__form > .form__foot { opacity: 0; transform: translateY(14px); transition: opacity 140ms linear, transform 200ms linear; }
+.gfd.is-open .gfd__head, .gfd.is-open .gf__form > .field, .gfd.is-open .gf__form > .form__foot {
+  opacity: 1; transform: none;
+  transition: opacity 420ms var(--sc-ease-out) calc(150ms + var(--i, 0) * 50ms), transform 520ms var(--sc-ease-out) calc(150ms + var(--i, 0) * 50ms);
+}
+.gfd .gf__form .field.gf__when { grid-column: span 2; }
+@media (max-width: 640px) {
+  .gfd {
+    width: 100%; margin: auto 0 0; max-height: calc(100dvh - 2.5rem); border-radius: var(--r-lg) var(--r-lg) 0 0;
+    opacity: 1; transform: translateY(102%); transition: transform 300ms cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  .gfd.is-open { transition: transform 560ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .gfd__inner { padding: 1.4rem var(--sc-gutter) calc(1.4rem + env(safe-area-inset-bottom)); }
+  .gfd__green { height: 1.6rem; margin-bottom: 1.1rem; }
+  .gf__form { gap: 0.85rem 0.75rem; }
+  .gf__form .form__foot .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gfd, .gfd.is-open { transform: none; transition: opacity 150ms linear; }
+  .gfd:not(.is-open) { opacity: 0; }
+  .gfd__head, .gf__form > .field, .gf__form > .form__foot { transform: none; }
+  .gfd *, .gfd *::before, .gfd *::after { transition: none !important; animation-duration: 1ms !important; animation-delay: 0s !important; }
 }

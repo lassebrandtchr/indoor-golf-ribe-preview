@@ -84,12 +84,6 @@
     // Når "Bliv medlem" glider op mod toppen, toner HUD'en ud, så formularen kan læses;
     // scroller man op igen, kommer den tilbage og flyver baglæns.
     var past = close.getBoundingClientRect().top < window.innerHeight * 0.2;
-    // Samme hensyn, når greenfee-bookingen er foldet ud og står på skærmen.
-    var gCard = document.querySelector('.tier--wide.is-open');
-    if (gCard && !past) {
-      var gr = gCard.getBoundingClientRect();
-      past = gr.top < window.innerHeight && gr.bottom > 0;
-    }
     hud.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.35 && !past);
     hud.classList.toggle('is-landed', landed);
 
@@ -763,15 +757,14 @@
   })();
 
   /* ---------------------------------------------------------------------
-     Greenfee-booking i Greenfee-kortet. Foldet sammen som standard; kroppen er
-     inert, når den er lukket. Sendes til sin egen formular i Web3Forms.
+     Greenfee-booking: <dialog>, der åbnes fra toppen ([data-gf-open]) og fra linket
+     /#greenfee. Vokser ud af den knap, man trykkede på, og tilbage i den igen; det
+     indtastede bliver stående, hvis man lukker. Sendes til sin egen formular i Web3Forms.
      ------------------------------------------------------------------- */
   (function greenfeeForm() {
     var gf = document.getElementById('greenfeeForm');
     if (!gf) return;
-    var card = document.getElementById('greenfee');
-    var body = document.getElementById('gfBody');
-    var toggle = card.querySelector('.gf__toggle');
+    var dlg = document.getElementById('greenfee');
     var gStatus = document.getElementById('gFormStatus');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var date = gf.elements.dato, time = gf.elements.tid;
@@ -789,28 +782,60 @@
     }
     date.min = today();
 
-    // Når højden er på plads: mål akterne nedenunder igen (kontakt pinner ellers ud fra den gamle højde).
-    // Åbnede panelet ned under skærmkanten, glider siden så langt, at hele formularen kan ses.
-    function settle() {
-      faqRelayout();
-      if (!card.classList.contains('is-open')) return;
-      var r = card.getBoundingClientRect();
-      var by = Math.min(r.bottom - window.innerHeight + 24, r.top - 96);
-      if (by > 0) window.scrollBy({ top: by, behavior: reduce.matches ? 'auto' : 'smooth' });
+    var timer = 0, opener = null, downOnBackdrop = false;
+    function aim() {   // knappens midte set fra panelets (midten af skærmen)
+      var r = opener && opener.getBoundingClientRect();
+      var ok = r && r.width && r.bottom > 0 && r.top < window.innerHeight;
+      dlg.style.setProperty('--dx', (ok ? r.left + r.width / 2 - window.innerWidth / 2 : 0) + 'px');
+      dlg.style.setProperty('--dy', (ok ? r.top + r.height / 2 - window.innerHeight / 2 : 0) + 'px');
     }
-    function setOpen(open, viaKeyboard) {
+    function open(from, toField) {
+      clearTimeout(timer);
+      opener = from || null;
       date.min = today();
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      card.classList.toggle('is-open', open);
-      body.inert = !open;
-      window.dispatchEvent(new Event('scroll'));   // HUD'en viger for den åbne formular
-      if (open && viaKeyboard) gf.elements.medlem.focus({ preventScroll: true });
-      if (reduce.matches) settle();
+      dlg.classList.remove('is-holed');
+      if (!dlg.open) {
+        gStatus.className = 'form__status';
+        gStatus.textContent = '';
+        aim();
+        dlg.showModal();
+        document.documentElement.classList.add('is-gfd');
+      }
+      dlg.offsetHeight;   // start fra knappen, så overgangen kører
+      dlg.classList.add('is-open');
+      // Telefon: intet felt i fokus, ellers springer tastaturet op midt i åbningen.
+      (toField ? gf.elements.medlem : dlg).focus({ preventScroll: true });
     }
-    body.addEventListener('transitionend', function (e) {
-      if (e.target === body && e.propertyName === 'grid-template-rows') settle();
+    function close() {
+      if (!dlg.open || !dlg.classList.contains('is-open')) return;
+      aim();
+      dlg.classList.remove('is-open');
+      timer = setTimeout(function () {
+        dlg.close();
+        document.documentElement.classList.remove('is-gfd');
+      }, reduce.matches ? 160 : 320);
+    }
+    var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gf-open]'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(b, e.detail === 0 || mouse.matches);
+      });
     });
-    toggle.addEventListener('click', function (e) { setOpen(toggle.getAttribute('aria-expanded') !== 'true', e.detail === 0); });
+    dlg.querySelector('.gfd__close').addEventListener('click', close);
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });   // Escape
+    // Browseren kan lukke uden om os (fx Escape to gange): ryd altid op.
+    dlg.addEventListener('close', function () {
+      clearTimeout(timer);
+      dlg.classList.remove('is-open');
+      document.documentElement.classList.remove('is-gfd');
+    });
+    // Klik ved siden af lukker, men ikke hvis man markerer tekst og slipper udenfor.
+    dlg.addEventListener('pointerdown', function (e) { downOnBackdrop = e.target === dlg; });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && downOnBackdrop) close(); });
+    function fromHash() { if (location.hash === '#greenfee') open(null, mouse.matches); }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
 
     var G_RULES = [
       ['medlem', 'ge-medlem', function (v) { return v ? '' : 'Skriv medlemmets navn.'; }],
@@ -845,7 +870,7 @@
         var input = gf.elements[r[0]];
         ok = setErr(input, r[1], r[2](input.value.trim())) && ok;
       });
-      if (!ok) { gf.querySelector('[aria-invalid="true"]').focus(); faqRelayout(); return; }
+      if (!ok) { gf.querySelector('[aria-invalid="true"]').focus(); return; }
       if (gf.elements.botcheck.checked) return;
 
       var val = function (k) { return gf.elements[k].value.trim(); };
@@ -869,12 +894,13 @@
           gf.reset();
           gStatus.className = 'form__status is-ok';
           gStatus.textContent = 'Tak! Vi har modtaget jeres greenfee-booking.';
+          dlg.classList.add('is-holed');   // bolden går i hul
         })
         .catch(function () {
           gStatus.className = 'form__status is-err';
           gStatus.innerHTML = 'Bookingen kunne ikke sendes. Skriv i stedet til <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
         })
-        .then(function () { btn.disabled = false; faqRelayout(); });
+        .then(function () { btn.disabled = false; gStatus.scrollIntoView({ block: 'nearest' }); });
     });
   })();
 
