@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=20261119a">
 <link rel="stylesheet" href="scrollcraft.css?v=20261109a">
-<link rel="stylesheet" href="site.css?v=20261201d">
+<link rel="stylesheet" href="site.css?v=20261202a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -671,8 +671,12 @@
             <li><a href="mailto:indoorgolfribe@gmail.com"><span class="close__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect pathLength="1" x="2.8" y="5.6" width="18.4" height="13.4" rx="2.2"/><path pathLength="1" d="M3.6 7l6.6 5.2M20.4 7l-6.6 5.2"/><circle pathLength="1" cx="12" cy="13.5" r="2.5"/><path pathLength="1" d="M11.2 12.8h.01M12.9 13.1h.01M11.9 14.5h.01"/></svg></span>indoorgolfribe@gmail.com</a></li>
             <li><a href="https://www.facebook.com/IndoorGolfRibe" target="_blank" rel="noopener"><span class="close__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 4h14a2.2 2.2 0 0 1 2.2 2.2v9.2a2.2 2.2 0 0 1-2.2 2.2h-6.6L7.6 21v-3.4H5a2.2 2.2 0 0 1-2.2-2.2V6.2A2.2 2.2 0 0 1 5 4z"/><path pathLength="1" d="M14.6 7.4h-1.2a1.9 1.9 0 0 0-1.9 1.9v5.6M9.8 10.8h4.2"/></svg></span>Følg os på Facebook</a></li>
           </ul>
+          <!-- KORT: Google Maps hentes først ved klik (site.js), så Google ikke kaldes uden den besøgendes valg. -->
           <div class="close__map">
-            <iframe title="Kort: Indoor Golf Ribe, Haderslevvej 65, 6760 Ribe" src="https://www.google.com/maps?q=Haderslevvej+65,+6760+Ribe&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <button class="close__mapbtn" type="button" data-map-src="https://www.google.com/maps?q=Haderslevvej+65,+6760+Ribe&amp;z=14&amp;output=embed">
+              <span class="close__mapcta">Vis kort</span>
+              <span class="close__mapnote">Kortet hentes fra Google Maps, som kan sætte cookies.</span>
+            </button>
           </div>
         </div>
 
@@ -822,7 +826,7 @@
 </aside>
 
 <script src="scrollcraft.js?v=20261109a"></script>
-<script src="site.js?v=20261201d"></script>
+<script src="site.js?v=20261202a"></script>
 <script src="consent.js?v=20261109a"></script>
 </body>
 </html>

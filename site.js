@@ -1380,3 +1380,16 @@
     requestAnimationFrame(function () { open(null); });
   }
 })();
+
+/* Kort: Google Maps indlæses først, når den besøgende trykker "Vis kort". */
+(function () {
+  var btn = document.querySelector('.close__mapbtn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.title = 'Kort: Indoor Golf Ribe, Haderslevvej 65, 6760 Ribe';
+    f.src = btn.getAttribute('data-map-src');
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    btn.replaceWith(f);
+  });
+})();

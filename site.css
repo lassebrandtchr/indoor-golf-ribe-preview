@@ -915,6 +915,11 @@ sup { font-size: 0.7em; line-height: 0; }
 }
 .close__map { margin-top: 1.5rem; border-radius: var(--r-md); overflow: hidden; height: clamp(9rem, 22vh, 13rem); box-shadow: 0 0 0 1px var(--line); }
 .close__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.4) contrast(1.05); }
+.close__mapbtn { width: 100%; height: 100%; display: grid; place-content: center; gap: 0.35rem; padding: 1rem; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: center; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.08), rgba(255,255,255,0.02) 70%); transition: background-color 200ms; }
+.close__mapbtn:hover, .close__mapbtn:focus-visible { background-color: rgba(255,255,255,0.05); }
+.close__mapbtn:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: -2px; }
+.close__mapcta { font-weight: 700; color: var(--sc-accent); }
+.close__mapnote { font-size: 0.85rem; opacity: 0.75; }
 
 .form {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem 1rem;
